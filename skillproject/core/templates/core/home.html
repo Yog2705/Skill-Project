@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Select Your Career Role</h2>
+
+<div class="row">
+
+    {% for role in roles %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ role.name }}</h5>
+                <p class="card-text text-muted">
+                    {{ role.description }}
+                </p>
+
+                <a href="{% url 'role_detail' role.id %}" 
+                   class="btn btn-primary mt-auto">
+                    View Skills →
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

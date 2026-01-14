@@ -1,0 +1,85 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>{{ role.name }}</h2>
+<p class="text-muted">{{ role.description }}</p>
+
+<!-- Career Readiness -->
+<div class="card mb-4 shadow-sm" style="max-width:500px;">
+    <div class="card-body">
+        <h5 class="card-title">Career Readiness</h5>
+
+        {% if not user.is_authenticated %}
+            <div class="alert alert-warning mb-0">
+                Please <a href="{% url 'login' %}">login</a> to see your career readiness.
+            </div>
+
+        {% elif not has_user_skills %}
+            <div class="alert alert-info mb-0">
+                Add your skills to see your readiness score.
+                <a href="{% url 'my_skills' %}" class="alert-link">
+                    Go to My Skills
+                </a>
+            </div>
+
+        {% else %}
+            <p class="mt-2">
+                <strong>{{ readiness }}%</strong> ready
+            </p>
+
+            <div class="progress">
+                <div
+                    class="progress-bar progress-animated
+                        {% if readiness >= 70 %}
+                            bg-success
+                        {% elif readiness >= 40 %}
+                            bg-warning
+                        {% else %}
+                            bg-danger
+                        {% endif %}
+                    "
+                    role="progressbar"
+                    style="width: {{ readiness }}%;"
+                >
+                    {{ readiness }}%
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<hr>
+
+<!-- Skill Cards -->
+<div class="d-flex flex-wrap gap-3">
+
+{% for rs in role_skills %}
+<div class="card shadow-sm
+    {% if rs.importance >= 4 %}
+        bg-success text-white
+    {% elif rs.importance == 3 %}
+        bg-warning
+    {% else %}
+        bg-danger text-white
+    {% endif %}
+" style="width:220px;">
+    <div class="card-body">
+        <h5 class="card-title">{{ rs.skill.name }}</h5>
+        <p class="card-text mb-1">Importance</p>
+
+        <div>
+            {% for i in "12345"|slice:":rs.importance" %}⭐{% endfor %}
+            {% for i in "12345"|slice:"rs.importance:" %}☆{% endfor %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+<br>
+<a href="/" class="btn btn-link">← Back to roles</a>
+
+{% endblock %}

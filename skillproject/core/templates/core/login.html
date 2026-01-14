@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="post" style="max-width:400px;">
+    {% csrf_token %}
+
+    <label>Username</label><br>
+    <input type="text" name="username" required
+           style="width:100%; padding:8px; margin-bottom:10px;"><br>
+
+    <label>Password</label><br>
+    <input type="password" name="password" required
+           style="width:100%; padding:8px; margin-bottom:15px;"><br>
+
+    <button type="submit"
+        style="
+            background:#1e293b;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        ">
+        Login
+    </button>
+</form>
+
+<p style="margin-top:15px;">
+    Don’t have an account?
+    <a href="/register/">Register</a>
+</p>
+
+{% endblock %}

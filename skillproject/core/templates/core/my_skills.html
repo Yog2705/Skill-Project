@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+
+<h2 class="mb-4">My Skills</h2>
+<p class="text-muted">Select your proficiency level for each skill.</p>
+
+{% if skills %}
+<form method="post">
+    {% csrf_token %}
+
+    <div class="row">
+        {% for skill in skills %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ skill.name }}</h5>
+
+                    <label class="form-label">Proficiency (1–5)</label>
+                    <select name="skill_{{ skill.id }}" class="form-select">
+                        <option value="">Not selected</option>
+
+                        {% for i in "12345" %}
+                            <option value="{{ i }}"
+                                {% if user_skill_map|get_item:skill.id == i|add:"0" %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ i }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Save My Skills
+    </button>
+</form>
+
+{% else %}
+    <div class="alert alert-info">
+        No skills available yet.
+        Please add skills from the admin panel to begin.
+    </div>
+{% endif %}
+
+{% endblock %}
